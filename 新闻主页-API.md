@@ -1,6 +1,13 @@
-## 版本信息
-### 最新版本信息
-#### 简介
+# 新闻主页 API
+## API 使用说明
+为了方便广大主页创作者或其它开发者，新闻主页推出新闻主页 API 来方便各位获取一些新闻主页的资源。
+
+你可以使用轮询来访问新闻主页 API，但访问频率不得超过 6qph。
+
+## API 列表
+### 版本信息
+#### 最新版本信息
+##### 简介
 返回最新快照版本（如有）和最新正式版本的卡片相关信息，可用于构建 `MyButton` 等控件展示新版本信息并获取新闻主页对应的版本详情主页链接
 
 ```
@@ -9,13 +16,13 @@ GET: https://news.bugjump.net/apis/versions/latest
 
 当最新版本为正式版本时不会返回快照版本。
 
-#### 可选参数
+##### 可选参数
 |参数名称|参数类型|参数位置|参数描述|
 |---|---|---|---|
 |`ascii`|bool|query|强制将返回内容中非 ascii 字符（如中文字符）转义|
 
-#### 返回
-返回内容为 Json 格式
+##### 返回
+返回内容为 Json 格式（`application/json`）
 
 |字段|描述|
 |---|---|
@@ -32,14 +39,14 @@ GET: https://news.bugjump.net/apis/versions/latest
 |`official-link`|官网更新日志链接|
 |`wiki-link`|中文 Minecraft Wiki 上该版本页面链接|
 
-#### 示例
+##### 示例
 发送请求：
 ```
-GET: https://news.bugjump.net/apis/versions/latest?ascii=true
+GET: https://news.bugjump.net/apis/versions/latest
 ```
 
 示例响应：
-```
+```json
 {
     "snapshot": {
         "version-type": "快照版",
@@ -67,3 +74,14 @@ GET: https://news.bugjump.net/apis/versions/latest?ascii=true
     }
 }
 ```
+
+## 可能出现的错误
+### 503
+```json
+{
+    "code": "503",
+    "info": "Service Temporarily Unavailable",
+    "detail": "Request Limit May Reached"
+}
+```
+你的访问频率过高，服务器拒绝响应你的请求
