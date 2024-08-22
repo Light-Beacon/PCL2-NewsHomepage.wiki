@@ -3,7 +3,9 @@
 #### 简介
 返回最新快照版本（如有）和最新正式版本的卡片相关信息，可用于构建 `MyButton` 等控件展示新版本信息并获取新闻主页对应的版本详情主页链接
 
-GET: `https://news.bugjump.net/apis/versions/latest`
+```
+GET: https://news.bugjump.net/apis/versions/latest
+```
 
 当最新版本为正式版本时不会返回快照版本。
 
@@ -21,7 +23,7 @@ GET: `https://news.bugjump.net/apis/versions/latest`
 |`release`|最新正式版信息|
 |`version-id`|版本名称|
 |`title`|卡片标题（默认与版本名称相同）|
-|`homepage-json-link`|页面 json 链接。使用 PCL 的 `MyCard` 等控件的 `EventData` 设为该链接，点击后进入会该版本的详情页面|
+|`homepage-json-link`|页面 json 链接。使用 PCL 的 `MyButton` 等控件的 `EventData` 设为该链接，点击后进入会该版本的详情页面|
 |`version-type`|版本类型（中文）|
 |`intro`|版本修改内容简介|
 |`version-image-link`|新闻主页中该版本使用的头图地址|
