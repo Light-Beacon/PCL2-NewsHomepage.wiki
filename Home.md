@@ -1,1 +1,3 @@
-Welcome to the PCL2-NewsHomepage wiki!
+欢迎来到新闻主页 Wiki！
+
+需要访问任何页面请点击右侧导航栏。
