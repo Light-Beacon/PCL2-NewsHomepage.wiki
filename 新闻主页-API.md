@@ -104,13 +104,14 @@ GET: https://news.bugjump.net/apis/versions/latest-card
 示例响应：
 ```xaml
 <local:MyCard Title="最新版本" CanSwap="False" IsSwaped="False" >
-<StackPanel Margin="8,35,8,15">
-<local:MyListItem Margin="10,1,10,1" ToolTip="最新正式版 点击查看该版本更新日志"
-	Logo="pack://application:,,,/images/Blocks/Grass.png" Title="最新正式版 - 1.21.1" Info="增加了索西语与白俄罗斯语"
-	EventType="打开帮助" EventData="https://news.bugjump.net/VersionDetail.json?ver=1.21.1" Type="Clickable" /><local:MyListItem Margin="10,1,10,1" ToolTip="最新快照版 点击查看该版本更新日志"
-	Logo="pack://application:,,,/images/Blocks/CommandBlock.png" Title="最新快照版 - 24w35a" Info="收纳袋数字键选取取消 袭击触发垂直距离限制 数据包版本51"
-	EventType="打开帮助" EventData="https://news.bugjump.net/VersionDetail.json?ver=24w35a" Type="Clickable" />
-</StackPanel>
+    <StackPanel Margin="8,35,8,15">
+        <local:MyListItem Margin="10,1,10,1" ToolTip="最新正式版 点击查看该版本更新日志"
+	    Logo="pack://application:,,,/images/Blocks/Grass.png" Title="最新正式版 - 1.21.1" Info="增加了索西语与白俄罗斯语"
+	    EventType="打开帮助" EventData="https://news.bugjump.net/VersionDetail.json?ver=1.21.1" Type="Clickable" />
+        <local:MyListItem Margin="10,1,10,1" ToolTip="最新快照版 点击查看该版本更新日志"
+	    Logo="pack://application:,,,/images/Blocks/CommandBlock.png" Title="最新快照版 - 24w35a" Info="收纳袋数字键选取取消 袭击触发垂直距离限制 数据包版本51"
+	    EventType="打开帮助" EventData="https://news.bugjump.net/VersionDetail.json?ver=24w35a" Type="Clickable" />
+    </StackPanel>
 </local:MyCard>
 ```
 
