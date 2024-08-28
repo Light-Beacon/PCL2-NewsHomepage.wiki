@@ -17,9 +17,9 @@ GET: https://news.bugjump.net/apis/versions/latest
 当最新版本为正式版本时不会返回快照版本。
 
 ##### 可选参数
-|参数名称|参数类型|参数位置|参数描述|
-|---|---|---|---|
-|`ascii`|bool|query|强制将返回内容中非 ascii 字符（如中文字符）转义|
+|参数名称|参数类型|参数位置|参数描述|默认值|
+|---|---|---|---|---
+|`ascii`|bool|query|强制将返回内容中非 ascii 字符（如中文字符）转义|`False`|
 
 ##### 返回
 返回内容为 Json 格式（`application/json`）
@@ -73,6 +73,45 @@ GET: https://news.bugjump.net/apis/versions/latest
         "homepage-json-link": "https://news.bugjump.net/VersionDetail.json?ver=1.21.1"
     }
 }
+```
+
+#### 最新版本卡片
+##### 简介
+返回链接到新闻主页的最新正式版本和最新快照版本（如有）和的卡片 xaml 代码
+
+```
+GET: https://news.bugjump.net/apis/versions/latest-card
+```
+
+当最新版本为正式版本时不会返回快照版本。
+
+##### 可选参数
+|参数名称|参数类型|参数位置|参数描述|默认值|
+|---|---|---|---|---|
+|`card-can-swap`|bool|query|卡片是否可以折叠|`False`|
+|`card-is-swaped`|bool|query|卡片是否已经折叠|`False`|
+|`content-margin`|string|query|卡片内容外边缘大小|`8,35,8,15`|
+
+##### 返回
+返回内容为 Xaml 格式（`application/xml`）
+
+##### 示例
+发送请求：
+```
+GET: https://news.bugjump.net/apis/versions/latest-card
+```
+
+示例响应：
+```xaml
+<local:MyCard Title="最新版本" CanSwap="False" IsSwaped="False" >
+<StackPanel Margin="8,35,8,15">
+<local:MyListItem Margin="10,1,10,1" ToolTip="最新正式版 点击查看该版本更新日志"
+	Logo="pack://application:,,,/images/Blocks/Grass.png" Title="最新正式版 - 1.21.1" Info="增加了索西语与白俄罗斯语"
+	EventType="打开帮助" EventData="https://news.bugjump.net/VersionDetail.json?ver=1.21.1" Type="Clickable" /><local:MyListItem Margin="10,1,10,1" ToolTip="最新快照版 点击查看该版本更新日志"
+	Logo="pack://application:,,,/images/Blocks/CommandBlock.png" Title="最新快照版 - 24w35a" Info="收纳袋数字键选取取消 袭击触发垂直距离限制 数据包版本51"
+	EventType="打开帮助" EventData="https://news.bugjump.net/VersionDetail.json?ver=24w35a" Type="Clickable" />
+</StackPanel>
+</local:MyCard>
 ```
 
 ## 可能出现的错误
