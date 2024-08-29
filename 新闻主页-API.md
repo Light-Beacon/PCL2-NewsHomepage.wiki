@@ -115,6 +115,10 @@ GET: https://news.bugjump.net/apis/versions/latest-card
 </local:MyCard>
 ```
 
+###### PCL 显示效果
+![PCL 显示效果](https://github.com/user-attachments/assets/ec04b040-8651-425b-af68-4b0546ebd196 "PCL 显示效果")
+
+
 ## 可能出现的错误
 ### 503
 ```json
