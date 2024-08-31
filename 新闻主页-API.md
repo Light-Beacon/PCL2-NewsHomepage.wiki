@@ -77,7 +77,7 @@ GET: https://news.bugjump.net/apis/versions/latest
 
 #### 最新版本卡片
 ##### 简介
-返回链接到新闻主页的最新正式版本和最新快照版本（如有）和的卡片 xaml 代码
+返回链接到新闻主页的最新正式版本和最新快照版本（如有）的卡片 xaml 代码
 
 ```
 GET: https://news.bugjump.net/apis/versions/latest-card
